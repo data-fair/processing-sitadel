@@ -1,0 +1,840 @@
+[
+  {
+    "key": "REG_CODE",
+    "title": "Code de la région",
+    "type": "string",
+    "description": "Code de la région du lieu des travaux (Code officiel géographique)",
+    "x-refersTo": "http://rdf.insee.fr/def/geo#codeRegion",
+    "x-group": "Localisation"
+  },
+  {
+    "key": "REG_LIBELLE",
+    "title": "Région",
+    "type": "string",
+    "x-refersTo": "https://schema.org/addressRegion",
+    "x-group": "Localisation"
+  },
+  {
+    "key": "DEP_CODE",
+    "title": "Code du département",
+    "type": "string",
+    "description": "Code du département du lieu des travaux (Code officiel géographique)",
+    "x-refersTo": "http://rdf.insee.fr/def/geo#codeDepartement",
+    "x-group": "Localisation"
+  },
+  {
+    "key": "DEP_LIBELLE",
+    "title": "Département",
+    "type": "string",
+    "x-refersTo": "http://rdf.insee.fr/def/geo#Departement",
+    "x-group": "Localisation"
+  },
+  {
+    "key": "COMM",
+    "title": "Code INSEE de la commune",
+    "type": "string",
+    "description": "Code de la commune du lieu des travaux. Il est déduit du numéro d'enregistrement de la demande, et reflète donc le découpage communal en vigueur au dépôt.",
+    "x-refersTo": "http://rdf.insee.fr/def/geo#codeCommune",
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Localisation"
+  },
+  {
+    "key": "TYPE_DAU",
+    "title": "Type de demande d'autorisation",
+    "type": "string",
+    "description": "Type de DAU — demande d'autorisation d'urbanisme. Presque toujours un permis de construire ou une déclaration préalable.",
+    "x-labels": {
+      "PC": "Permis de construire",
+      "DP": "Déclaration préalable",
+      "PA": "Permis d'aménager"
+    },
+    "enum": [
+      "PC",
+      "DP",
+      "PA"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "NUM_DAU",
+    "title": "Numéro d'enregistrement",
+    "type": "string",
+    "description": "13 caractères : les 6 premiers correspondent au code commune, les 2 suivants à l'année de dépôt, les 5 derniers au numéro d'ordre.",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "ETAT_DAU",
+    "title": "État d'avancement du projet",
+    "type": "string",
+    "description": "Toutes les demandes du fichier ont été autorisées ; les états « annulé », « commencé » et « terminé » correspondent à un évènement postérieur connu de Sitadel.",
+    "x-labels": {
+      "2": "Autorisé",
+      "4": "Annulé",
+      "5": "Commencé",
+      "6": "Terminé"
+    },
+    "enum": [
+      "2",
+      "4",
+      "5",
+      "6"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "AN_DEPOT",
+    "title": "Année de dépôt",
+    "type": "integer",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "DR_DEPOT",
+    "title": "Date de dépôt",
+    "type": "string",
+    "description": "Date réelle de dépôt de la demande. Introduite par le SDES en avril 2026.",
+    "format": "date",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "DATE_REELLE_AUTORISATION",
+    "title": "Date d'autorisation",
+    "type": "string",
+    "description": "Date de décision relative à la demande initiale, sans prise en compte d'éventuels modificatifs.",
+    "format": "date",
+    "x-refersTo": "http://schema.org/Date",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "DATE_REELLE_DOC",
+    "title": "Date d'ouverture de chantier",
+    "type": "string",
+    "description": "Déclaration officielle d'ouverture de chantier (DOC) ou information obtenue par enquête.",
+    "format": "date",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "DATE_REELLE_DAACT",
+    "title": "Date d'achèvement des travaux",
+    "type": "string",
+    "description": "Déclaration attestant l'achèvement et la conformité des travaux (DAACT) ou information obtenue par enquête.",
+    "format": "date",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "DPC_AUT",
+    "title": "Mois de prise en compte de l'autorisation",
+    "type": "string",
+    "description": "Mois (AAAAMM) d'enregistrement de l'autorisation dans Sitadel, qui peut être postérieur de plusieurs mois à la date d'autorisation du fait des délais de collecte.",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "DPC_DOC",
+    "title": "Mois de prise en compte de l'ouverture de chantier",
+    "type": "string",
+    "description": "Mois (AAAAMM) d'enregistrement de l'ouverture de chantier dans Sitadel.",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "DPC_DERN",
+    "title": "Mois de dernière mise à jour",
+    "type": "string",
+    "description": "Mois (AAAAMM) de la dernière mise à jour des données, à l'occasion d'un évènement de la vie du permis ou d'une correction de la base.",
+    "x-group": "Autorisation"
+  },
+  {
+    "key": "DENOM_DEM",
+    "title": "Dénomination du demandeur",
+    "type": "string",
+    "description": "Indisponible pour les personnes physiques et les personnes morales assimilées à des personnes physiques.",
+    "x-group": "Demandeur"
+  },
+  {
+    "key": "SIREN_DEM",
+    "title": "SIREN du demandeur",
+    "type": "string",
+    "description": "Indisponible pour les personnes physiques et les personnes morales assimilées à des personnes physiques.",
+    "x-refersTo": "http://dbpedia.org/ontology/siren",
+    "x-group": "Demandeur"
+  },
+  {
+    "key": "SIRET_DEM",
+    "title": "SIRET du demandeur",
+    "type": "string",
+    "description": "Indisponible pour les personnes physiques et les personnes morales assimilées à des personnes physiques.",
+    "x-refersTo": "http://www.datatourisme.fr/ontology/core/1.0/#siret",
+    "x-group": "Demandeur"
+  },
+  {
+    "key": "APE_DEM",
+    "title": "Code d'activité du demandeur",
+    "type": "string",
+    "description": "Code d'activité principale de l'établissement (nomenclature NAF rév. 2). Indisponible pour les personnes physiques et les personnes morales assimilées à des personnes physiques.",
+    "x-refersTo": "http://www.datatourisme.fr/ontology/core/1.0#apeNaf",
+    "x-group": "Demandeur"
+  },
+  {
+    "key": "CJ_DEM",
+    "title": "Catégorie juridique du demandeur",
+    "type": "string",
+    "description": "Nomenclature du répertoire Sirene. Indisponible pour les personnes physiques et les personnes morales assimilées à des personnes physiques.",
+    "x-refersTo": "http://id.insee.fr/concepts/cj/cjNiveauIII",
+    "x-group": "Demandeur"
+  },
+  {
+    "key": "CODPOST_DEM",
+    "title": "Code postal du demandeur",
+    "type": "string",
+    "x-group": "Demandeur"
+  },
+  {
+    "key": "LOCALITE_DEM",
+    "title": "Localité du demandeur",
+    "type": "string",
+    "x-group": "Demandeur"
+  },
+  {
+    "key": "REC_ARCHI",
+    "title": "Recours à un architecte",
+    "type": "boolean",
+    "description": "Insuffisamment renseigné.",
+    "x-group": "Demandeur"
+  },
+  {
+    "key": "ADR_NUM_TER",
+    "title": "Numéro de voie du terrain",
+    "type": "string",
+    "x-refersTo": "http://www.ontotext.com/proton/protonext#StreetNumber",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "ADR_LIBVOIE_TER",
+    "title": "Libellé de voie du terrain",
+    "type": "string",
+    "x-refersTo": "http://schema.org/streetAddress",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "ADR_LIEUDIT_TER",
+    "title": "Lieu-dit du terrain",
+    "type": "string",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "ADR_LOCALITE_TER",
+    "title": "Localité du terrain",
+    "type": "string",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "ADR_CODPOST_TER",
+    "title": "Code postal du terrain",
+    "type": "string",
+    "x-refersTo": "http://schema.org/postalCode",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "SEC_CADASTRE1",
+    "title": "Section cadastrale 1",
+    "type": "string",
+    "description": "Les préfixes de section sont en général absents de Sitadel.",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "NUM_CADASTRE1",
+    "title": "Numéro de parcelle 1",
+    "type": "string",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "SEC_CADASTRE2",
+    "title": "Section cadastrale 2",
+    "type": "string",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "NUM_CADASTRE2",
+    "title": "Numéro de parcelle 2",
+    "type": "string",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "SEC_CADASTRE3",
+    "title": "Section cadastrale 3",
+    "type": "string",
+    "description": "Sitadel ne permet de renseigner que trois parcelles au maximum, alors qu'un terrain peut en compter davantage.",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "NUM_CADASTRE3",
+    "title": "Numéro de parcelle 3",
+    "type": "string",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "SUPERFICIE_TERRAIN",
+    "title": "Superficie du terrain",
+    "type": "integer",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "ZONE_OP",
+    "title": "Zone opératoire",
+    "type": "string",
+    "description": "Très insuffisamment renseigné.",
+    "x-labels": {
+      "1": "Lotissement",
+      "2": "Zone d'aménagement concerté",
+      "3": "Association foncière urbaine",
+      "4": "Hors zone ou inconnu"
+    },
+    "enum": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "latitude",
+    "title": "Latitude",
+    "type": "number",
+    "description": "Latitude du centroïde de la parcelle cadastrale retrouvée.",
+    "x-refersTo": "http://schema.org/latitude",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "longitude",
+    "title": "Longitude",
+    "type": "number",
+    "description": "Longitude du centroïde de la parcelle cadastrale retrouvée.",
+    "x-refersTo": "http://schema.org/longitude",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "parcelle",
+    "title": "Code de la parcelle cadastrale",
+    "type": "string",
+    "description": "Code officiel à 14 caractères de la parcelle retrouvée à partir de la commune, de la section et du numéro déclarés.",
+    "x-refersTo": "http://dbpedia.org/ontology/codeLandRegistry",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "parcel_confidence",
+    "title": "Confiance du rapprochement cadastral",
+    "type": "string",
+    "description": "100 % lorsqu'une seule parcelle correspondait. En dessous, plusieurs parcelles étaient candidates et la plus proche de l'adresse géocodée a été retenue ; la valeur mesure l'écart entre la première et la deuxième candidate.",
+    "x-group": "Terrain et cadastre"
+  },
+  {
+    "key": "NATURE_PROJET_DECLAREE",
+    "title": "Nature du projet déclarée",
+    "type": "string",
+    "description": "Telle que déclarée par le demandeur sur le formulaire.",
+    "x-labels": {
+      "1": "Nouvelle construction",
+      "2": "Travaux sur construction existante"
+    },
+    "enum": [
+      "1",
+      "2"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "NATURE_PROJET_COMPLETEE",
+    "title": "Nature du projet détaillée",
+    "type": "string",
+    "x-labels": {
+      "1": "Nouvelle construction",
+      "2": "Transformation sans extension ni diminution de surface",
+      "3": "Transformation avec extension de surface",
+      "4": "Transformation avec diminution de surface",
+      "5": "Extension de surface sans transformation",
+      "6": "Diminution de surface sans transformation"
+    },
+    "enum": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "DESTINATION_PRINCIPALE",
+    "title": "Destination principale",
+    "type": "string",
+    "description": "Destination ou sous-destination principale du projet. La modalité « Artisanat » a disparu en avril 2026, absorbée par « Commerce et activités de service ».",
+    "x-labels": {
+      "1": "Habitation",
+      "2": "Hôtels",
+      "3": "Bureaux",
+      "4": "Commerce et activités de service",
+      "6": "Industrie",
+      "7": "Agriculture",
+      "8": "Entrepôt",
+      "9": "Service public ou d'intérêt collectif"
+    },
+    "enum": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "TYPE_TRANSFO_PRINCIPAL",
+    "title": "Type principal de transformation",
+    "type": "string",
+    "x-labels": {
+      "1": "Transformation de locaux en logements",
+      "2": "Transformation de logements",
+      "3": "Transformation de logements en locaux non résidentiels",
+      "4": "Transformation de locaux non résidentiels"
+    },
+    "enum": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "TYPE_PRINCIP_LOCAUX_TRANSFORMES",
+    "title": "Type principal des locaux transformés",
+    "type": "string",
+    "description": "Destination des locaux d'origine, avant transformation.",
+    "x-labels": {
+      "1": "Habitation",
+      "2": "Hôtels",
+      "3": "Bureaux",
+      "4": "Commerce et activités de service",
+      "6": "Industrie",
+      "7": "Agriculture",
+      "8": "Entrepôt",
+      "9": "Service public ou d'intérêt collectif"
+    },
+    "enum": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "TYPE_SERVICE_PUBLIC",
+    "title": "Type de service public",
+    "type": "string",
+    "x-labels": {
+      "1": "Transport",
+      "2": "Enseignement et recherche",
+      "3": "Santé",
+      "4": "Action sociale",
+      "5": "Ouvrage spécial",
+      "6": "Culture et loisir",
+      "7": "Non rempli",
+      "8": "Plusieurs types"
+    },
+    "enum": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "x-transform": {
+      "type": "string"
+    },
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "I_EXTENSION",
+    "title": "Extension",
+    "type": "boolean",
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "I_SURELEVATION",
+    "title": "Surélévation",
+    "type": "boolean",
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "I_NIVSUPP",
+    "title": "Création de niveaux supplémentaires",
+    "type": "boolean",
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "NB_NIV_MAX",
+    "title": "Nombre de niveaux du bâtiment le plus élevé",
+    "type": "integer",
+    "description": "Niveaux au-dessus du sol depuis le formulaire de 2020. Très insuffisamment renseigné.",
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "NB_CHAMBRES",
+    "title": "Nombre de chambres",
+    "type": "integer",
+    "description": "Compte aussi bien les chambres d'un hôtel que celles d'un hébergement social.",
+    "x-group": "Nature du projet"
+  },
+  {
+    "key": "SURF_LOC_AVANT",
+    "title": "Total locaux non résidentiels — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux. Total des surfaces de toutes les destinations autres que l'habitation.",
+    "x-group": "Surfaces — Total locaux non résidentiels"
+  },
+  {
+    "key": "SURF_LOC_CREEE",
+    "title": "Total locaux non résidentiels — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Total locaux non résidentiels"
+  },
+  {
+    "key": "SURF_LOC_ISSUE_TRANSFO",
+    "title": "Total locaux non résidentiels — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Total locaux non résidentiels"
+  },
+  {
+    "key": "SURF_LOC_DEMOLIE",
+    "title": "Total locaux non résidentiels — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Total locaux non résidentiels"
+  },
+  {
+    "key": "SURF_LOC_TRANSFORMEE",
+    "title": "Total locaux non résidentiels — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Total locaux non résidentiels"
+  },
+  {
+    "key": "SURF_AGR_AVANT",
+    "title": "Exploitation agricole et forestière — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux. Destination de l'article R. 151-27 du code de l'urbanisme.",
+    "x-group": "Surfaces — Exploitation agricole et forestière"
+  },
+  {
+    "key": "SURF_AGR_CREEE",
+    "title": "Exploitation agricole et forestière — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Exploitation agricole et forestière"
+  },
+  {
+    "key": "SURF_AGR_ISSUE_TRANSFO",
+    "title": "Exploitation agricole et forestière — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Exploitation agricole et forestière"
+  },
+  {
+    "key": "SURF_AGR_DEMOLIE",
+    "title": "Exploitation agricole et forestière — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Exploitation agricole et forestière"
+  },
+  {
+    "key": "SURF_AGR_TRANSFORMEE",
+    "title": "Exploitation agricole et forestière — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Exploitation agricole et forestière"
+  },
+  {
+    "key": "SURF_HAB_AVANT",
+    "title": "Habitation — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux.",
+    "x-group": "Surfaces — Habitation"
+  },
+  {
+    "key": "SURF_HAB_CREEE",
+    "title": "Habitation — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Habitation"
+  },
+  {
+    "key": "SURF_HAB_ISSUE_TRANSFO",
+    "title": "Habitation — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Habitation"
+  },
+  {
+    "key": "SURF_HAB_DEMOLIE",
+    "title": "Habitation — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Habitation"
+  },
+  {
+    "key": "SURF_HAB_TRANSFORMEE",
+    "title": "Habitation — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Habitation"
+  },
+  {
+    "key": "SURF_COM_AVANT",
+    "title": "Commerce et activités de service — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux. Destination de l'article R. 151-27 du code de l'urbanisme. Depuis avril 2026 cette surface inclut l'artisanat, qui faisait auparavant l'objet de colonnes SURF_ART_* distinctes — y compris rétroactivement sur l'historique.",
+    "x-group": "Surfaces — Commerce et activités de service"
+  },
+  {
+    "key": "SURF_COM_CREEE",
+    "title": "Commerce et activités de service — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Commerce et activités de service"
+  },
+  {
+    "key": "SURF_COM_ISSUE_TRANSFO",
+    "title": "Commerce et activités de service — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Commerce et activités de service"
+  },
+  {
+    "key": "SURF_COM_DEMOLIE",
+    "title": "Commerce et activités de service — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Commerce et activités de service"
+  },
+  {
+    "key": "SURF_COM_TRANSFORMEE",
+    "title": "Commerce et activités de service — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Commerce et activités de service"
+  },
+  {
+    "key": "SURF_PUB_AVANT",
+    "title": "Équipements d'intérêt collectif et services publics — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux. Destination de l'article R. 151-27 du code de l'urbanisme.",
+    "x-group": "Surfaces — Équipements d'intérêt collectif et services publics"
+  },
+  {
+    "key": "SURF_PUB_CREEE",
+    "title": "Équipements d'intérêt collectif et services publics — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Équipements d'intérêt collectif et services publics"
+  },
+  {
+    "key": "SURF_PUB_ISSUE_TRANSFO",
+    "title": "Équipements d'intérêt collectif et services publics — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Équipements d'intérêt collectif et services publics"
+  },
+  {
+    "key": "SURF_PUB_DEMOLIE",
+    "title": "Équipements d'intérêt collectif et services publics — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Équipements d'intérêt collectif et services publics"
+  },
+  {
+    "key": "SURF_PUB_TRANSFORMEE",
+    "title": "Équipements d'intérêt collectif et services publics — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Équipements d'intérêt collectif et services publics"
+  },
+  {
+    "key": "SURF_HEB_AVANT",
+    "title": "Hôtels — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux. Sous-destination de l'article R. 151-28 du code de l'urbanisme, auparavant intitulée « hébergement hôtelier ».",
+    "x-group": "Surfaces — Hôtels"
+  },
+  {
+    "key": "SURF_HEB_CREEE",
+    "title": "Hôtels — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Hôtels"
+  },
+  {
+    "key": "SURF_HEB_ISSUE_TRANSFO",
+    "title": "Hôtels — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Hôtels"
+  },
+  {
+    "key": "SURF_HEB_DEMOLIE",
+    "title": "Hôtels — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Hôtels"
+  },
+  {
+    "key": "SURF_HEB_TRANSFORMEE",
+    "title": "Hôtels — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Hôtels"
+  },
+  {
+    "key": "SURF_BUR_AVANT",
+    "title": "Bureau — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux. Sous-destination de l'article R. 151-28 du code de l'urbanisme.",
+    "x-group": "Surfaces — Bureau"
+  },
+  {
+    "key": "SURF_BUR_CREEE",
+    "title": "Bureau — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Bureau"
+  },
+  {
+    "key": "SURF_BUR_ISSUE_TRANSFO",
+    "title": "Bureau — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Bureau"
+  },
+  {
+    "key": "SURF_BUR_DEMOLIE",
+    "title": "Bureau — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Bureau"
+  },
+  {
+    "key": "SURF_BUR_TRANSFORMEE",
+    "title": "Bureau — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Bureau"
+  },
+  {
+    "key": "SURF_IND_AVANT",
+    "title": "Industrie — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux. Sous-destination de l'article R. 151-28 du code de l'urbanisme.",
+    "x-group": "Surfaces — Industrie"
+  },
+  {
+    "key": "SURF_IND_CREEE",
+    "title": "Industrie — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Industrie"
+  },
+  {
+    "key": "SURF_IND_ISSUE_TRANSFO",
+    "title": "Industrie — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Industrie"
+  },
+  {
+    "key": "SURF_IND_DEMOLIE",
+    "title": "Industrie — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Industrie"
+  },
+  {
+    "key": "SURF_IND_TRANSFORMEE",
+    "title": "Industrie — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Industrie"
+  },
+  {
+    "key": "SURF_ENT_AVANT",
+    "title": "Entrepôt — surface avant travaux",
+    "type": "number",
+    "description": "Surface de plancher existante avant travaux. Sous-destination de l'article R. 151-28 du code de l'urbanisme.",
+    "x-group": "Surfaces — Entrepôt"
+  },
+  {
+    "key": "SURF_ENT_CREEE",
+    "title": "Entrepôt — surface créée",
+    "type": "number",
+    "description": "Surface de plancher nouvelle construite.",
+    "x-group": "Surfaces — Entrepôt"
+  },
+  {
+    "key": "SURF_ENT_ISSUE_TRANSFO",
+    "title": "Entrepôt — surface issue d'une transformation",
+    "type": "number",
+    "description": "Surface de plancher issue d'un changement de destination, d'une réhabilitation, d'une scission ou d'un regroupement.",
+    "x-group": "Surfaces — Entrepôt"
+  },
+  {
+    "key": "SURF_ENT_DEMOLIE",
+    "title": "Entrepôt — surface démolie",
+    "type": "number",
+    "description": "Surface de plancher démolie.",
+    "x-group": "Surfaces — Entrepôt"
+  },
+  {
+    "key": "SURF_ENT_TRANSFORMEE",
+    "title": "Entrepôt — surface transformée",
+    "type": "number",
+    "description": "Surface de plancher supprimée par changement de destination, réhabilitation, scission ou regroupement.",
+    "x-group": "Surfaces — Entrepôt"
+  }
+]
